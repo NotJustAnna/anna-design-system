@@ -1,0 +1,138 @@
+/* ==========================================================================
+   anna · design tokens
+   Autumn colors × Windows Metro × 2026. Framework-agnostic CSS variables.
+   Tailwind users get these through theme.css; anything else can use them directly.
+
+   Mode: set data-mode="light" | "dark" on <html> (or any subtree).
+   With no attribute, the document renders light. ModeProvider sets it for you.
+   ========================================================================== */
+
+:root {
+  /* ---------- Hues: the "Bright" palette. Fills are identical in both modes. ---------- */
+  --ds-ember: #F46025;
+  --ds-amber: #F1A917;
+  --ds-chili: #E54F3D;
+  --ds-lichen: #9EB437;
+  --ds-heather: #D55B94;
+  --ds-verdigris: #36A998;
+
+  /* text placed on a hue fill */
+  --ds-on-hue: #120A06;
+
+  /* hue as text/icon on a surface: >= 4.6:1 on surfaces and on that hue's tint */
+  --ds-ember-ink-light: #B2461B;     --ds-ember-ink-dark: #F46025;
+  --ds-amber-ink-light: #8E640E;     --ds-amber-ink-dark: #F1A917;
+  --ds-chili-ink-light: #B73F31;     --ds-chili-ink-dark: #E75D4D;
+  --ds-lichen-ink-light: #647123;    --ds-lichen-ink-dark: #9EB437;
+  --ds-heather-ink-light: #A64773;   --ds-heather-ink-dark: #D76399;
+  --ds-verdigris-ink-light: #26766A; --ds-verdigris-ink-dark: #36A998;
+
+  /* the inverse slot: char on light pages, bone on dark pages */
+  --ds-bone: #F2EAE2;
+  --ds-char: #2A221D;
+
+  /* ---------- Type ---------- */
+  --ds-font-sans: "Sora Variable", "Sora", system-ui, sans-serif;
+  --ds-font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+
+  /* ---------- Space ---------- */
+  --ds-page-pad: 48px;
+  --ds-section-gap: 88px;
+  --ds-tile-row: 72px;   /* one tile row */
+  --ds-tile-gap: 10px;   /* gap between tiles */
+  --ds-tile-pad: 18px;   /* padding inside a tile */
+  --ds-seam: 4px;        /* the colored edge: left side, or where an image meets content */
+
+  /* ---------- Motion ---------- */
+  --ds-ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ds-duration-fast: 150ms;
+  --ds-duration: 250ms;
+  --ds-duration-slow: 700ms;
+}
+
+/* ---------- Light (default) ---------- */
+:root,
+[data-mode="light"] {
+  color-scheme: light;
+  --ds-bg: #F5F0E8;
+  --ds-surface: #FFFCF7;
+  --ds-surface-2: #ECE5DA;
+  --ds-text: #1A1411;
+  --ds-muted: #6B5F55;
+  --ds-line: #E0D6C9;
+  --ds-input-bg: #FFFFFF;
+  --ds-input-border: #CFC3B4;
+  --ds-toast-bg: #1A1411;
+  --ds-toast-fg: #F5F0E8;
+  --ds-focus: #1A1411;
+  --ds-danger: #B3261E;
+  --ds-tint: 13%;
+
+  --ds-ember-ink: var(--ds-ember-ink-light);
+  --ds-amber-ink: var(--ds-amber-ink-light);
+  --ds-chili-ink: var(--ds-chili-ink-light);
+  --ds-lichen-ink: var(--ds-lichen-ink-light);
+  --ds-heather-ink: var(--ds-heather-ink-light);
+  --ds-verdigris-ink: var(--ds-verdigris-ink-light);
+  --ds-contrast: var(--ds-char);
+  --ds-on-contrast: var(--ds-bone);
+  --ds-contrast-ink: var(--ds-char);
+
+  --ds-ok: var(--ds-lichen-ink-light);
+  --ds-warn: var(--ds-amber-ink-light);
+}
+
+/* ---------- Dark ---------- */
+[data-mode="dark"] {
+  color-scheme: dark;
+  --ds-bg: #0D0B0A;
+  --ds-surface: #161311;
+  --ds-surface-2: #221D19;
+  --ds-text: #F2EAE2;
+  --ds-muted: #958A80;
+  --ds-line: #2E2722;
+  --ds-input-bg: #0D0B0A;
+  --ds-input-border: #3A322C;
+  --ds-toast-bg: #221D19;
+  --ds-toast-fg: #F2EAE2;
+  --ds-focus: var(--ds-amber);
+  --ds-danger: #FF5545;
+  --ds-tint: 14%;
+
+  --ds-ember-ink: var(--ds-ember-ink-dark);
+  --ds-amber-ink: var(--ds-amber-ink-dark);
+  --ds-chili-ink: var(--ds-chili-ink-dark);
+  --ds-lichen-ink: var(--ds-lichen-ink-dark);
+  --ds-heather-ink: var(--ds-heather-ink-dark);
+  --ds-verdigris-ink: var(--ds-verdigris-ink-dark);
+  --ds-contrast: var(--ds-bone);
+  --ds-on-contrast: var(--ds-on-hue);
+  --ds-contrast-ink: var(--ds-bone);
+
+  --ds-ok: var(--ds-lichen);
+  --ds-warn: var(--ds-amber);
+}
+
+/* ---------- Accent (ember, dark text, in both modes) ---------- */
+:root,
+[data-mode] {
+  --ds-accent: var(--ds-ember-ink);       /* links, small accents on a surface */
+  --ds-accent-fill: var(--ds-ember);      /* buttons, toggles, checked states */
+  --ds-accent-fill-hover: #F67846;
+  --ds-on-accent: var(--ds-on-hue);
+}
+
+/* ---------- Hue context ----------
+   data-hue="…" puts one hue in scope for a tile, tag or swatch:
+     --ds-hue       fill / seam
+     --ds-hue-ink   readable on the surface or tint
+     --ds-hue-on    text on the fill
+     --ds-hue-tint  the tile wash                                    */
+[data-hue] { --ds-hue-tint: color-mix(in oklab, var(--ds-hue) var(--ds-tint), var(--ds-surface)); }
+[data-hue="ember"]     { --ds-hue: var(--ds-ember);     --ds-hue-ink: var(--ds-ember-ink);     --ds-hue-on: var(--ds-on-hue); }
+[data-hue="amber"]     { --ds-hue: var(--ds-amber);     --ds-hue-ink: var(--ds-amber-ink);     --ds-hue-on: var(--ds-on-hue); }
+[data-hue="chili"]     { --ds-hue: var(--ds-chili);     --ds-hue-ink: var(--ds-chili-ink);     --ds-hue-on: var(--ds-on-hue); }
+[data-hue="lichen"]    { --ds-hue: var(--ds-lichen);    --ds-hue-ink: var(--ds-lichen-ink);    --ds-hue-on: var(--ds-on-hue); }
+[data-hue="heather"]   { --ds-hue: var(--ds-heather);   --ds-hue-ink: var(--ds-heather-ink);   --ds-hue-on: var(--ds-on-hue); }
+[data-hue="verdigris"] { --ds-hue: var(--ds-verdigris); --ds-hue-ink: var(--ds-verdigris-ink); --ds-hue-on: var(--ds-on-hue); }
+[data-hue="contrast"]  { --ds-hue: var(--ds-contrast);  --ds-hue-ink: var(--ds-contrast-ink);  --ds-hue-on: var(--ds-on-contrast); }

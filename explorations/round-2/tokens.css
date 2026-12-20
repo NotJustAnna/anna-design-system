@@ -1,0 +1,118 @@
+/* ==========================================================================
+   anna · round 2 tokens
+   Decided: Sora (headings + body) · Paper spacing · Tint tiles · light + dark
+   Testing: palette intensity (neon / bright / rich / natural)
+
+   Each hue has four values:
+     --hN         vivid fill / edge (the same in both modes)
+     --hN-on      text placed on that fill
+     --hN-ink-l   the hue as text/icon in light mode (>= 4.6:1 on light surfaces and tints)
+     --hN-ink-d   the hue as text/icon in dark mode  (>= 4.6:1 on dark surfaces and tints)
+   ========================================================================== */
+
+:root {
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-body: "Sora", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-label: var(--font-body);
+  --font-button: var(--font-body);
+  --display-weight: 250; --heading-weight: 400; --display-tracking: -0.03em;
+  --pivot-weight: 300;
+  --display-case: none; --heading-case: none; --label-case: none; --button-case: none;
+  --label-tracking: 0; --button-tracking: 0;
+
+  --page-pad: 48px; --section-gap: 88px;
+  --tile-row: 72px; --tile-gap: 10px; --tile-pad: 18px;
+  --icon-stroke: 1.5;
+}
+
+/* ---------------- palettes ---------------- */
+[data-palette="neon"] {
+  --h1: #FF5A1F; --h1-on: #120A06; --h1-ink-l: #B84116; --h1-ink-d: #FF5A1F;   /* ember     */
+  --h2: #FFB000; --h2-on: #120A06; --h2-ink-l: #8F6300; --h2-ink-d: #FFB000;   /* amber     */
+  --h3: #EE4A35; --h3-on: #120A06; --h3-ink-l: #BC3A2A; --h3-ink-d: #EF5743;   /* chili     */
+  --h4: #A9C23B; --h4-on: #120A06; --h4-ink-l: #647223; --h4-ink-d: #A9C23B;   /* lichen    */
+  --h5: #DA5A99; --h5-on: #120A06; --h5-ink-l: #A84576; --h5-ink-d: #DB5F9C;   /* heather   */
+  --h6: #3DB5A3; --h6-on: #120A06; --h6-ink-l: #28776C; --h6-ink-d: #3DB5A3;   /* verdigris */
+  --h1-hover: #FF7341;
+}
+[data-palette="bright"] {   /* exact midpoint of neon and rich */
+  --h1: #F46025; --h1-on: #120A06; --h1-ink-l: #B2461B; --h1-ink-d: #F46025;   /* ember     */
+  --h2: #F1A917; --h2-on: #120A06; --h2-ink-l: #8E640E; --h2-ink-d: #F1A917;   /* amber     */
+  --h3: #E54F3D; --h3-on: #120A06; --h3-ink-l: #B73F31; --h3-ink-d: #E75D4D;   /* chili     */
+  --h4: #9EB437; --h4-on: #120A06; --h4-ink-l: #647123; --h4-ink-d: #9EB437;   /* lichen    */
+  --h5: #D55B94; --h5-on: #120A06; --h5-ink-l: #A64773; --h5-ink-d: #D76399;   /* heather   */
+  --h6: #36A998; --h6-on: #120A06; --h6-ink-l: #26766A; --h6-ink-d: #36A998;   /* verdigris */
+  --h1-hover: #F67846;
+}
+[data-palette="rich"] {
+  --h1: #E8662A; --h1-on: #120A06; --h1-ink-l: #AC4B1F; --h1-ink-d: #E8662A;   /* pumpkin */
+  --h2: #E2A12E; --h2-on: #120A06; --h2-ink-l: #8C641D; --h2-ink-d: #E2A12E;   /* mustard */
+  --h3: #DC5444; --h3-on: #120A06; --h3-ink-l: #B24437; --h3-ink-d: #DF6355;   /* paprika */
+  --h4: #93A632; --h4-on: #120A06; --h4-ink-l: #647122; --h4-ink-d: #93A632;   /* moss    */
+  --h5: #CF5C8E; --h5-on: #120A06; --h5-ink-l: #A44970; --h5-ink-d: #D26796;   /* berry   */
+  --h6: #2E9C8C; --h6-on: #120A06; --h6-ink-l: #237569; --h6-ink-d: #2E9C8C;   /* teal    */
+  --h1-hover: #EB7D4A;
+}
+[data-palette="natural"] {
+  --h1: #C8643F; --h1-on: #120A06; --h1-ink-l: #A25133; --h1-ink-d: #CD7250;   /* terracotta */
+  --h2: #C9973E; --h2-on: #120A06; --h2-ink-l: #87652A; --h2-ink-d: #C9973E;   /* ochre      */
+  --h3: #B5544A; --h3-on: #FFFFFF; --h3-ink-l: #A54C43; --h3-ink-d: #C2736B;   /* madder     */
+  --h4: #8C9A5B; --h4-on: #120A06; --h4-ink-l: #656F42; --h4-ink-d: #8C9A5B;   /* sage       */
+  --h5: #A86A86; --h5-on: #120A06; --h5-ink-l: #8D5971; --h5-ink-d: #B27A93;   /* mauve      */
+  --h6: #5F9089; --h6-on: #120A06; --h6-ink-l: #4A706B; --h6-ink-d: #67968F;   /* patina     */
+  --h1-hover: #D07B5C;
+}
+
+/* Aliases are re-declared on every element that sets a mode or palette,
+   so nested previews (e.g. a light pane inside dark) resolve correctly. */
+:root, [data-mode], [data-palette] {
+  --c1: var(--h1); --on-c1: var(--h1-on);
+  --c2: var(--h2); --on-c2: var(--h2-on);
+  --c3: var(--h3); --on-c3: var(--h3-on);
+  --c4: var(--h4); --on-c4: var(--h4-on);
+  --c5: var(--h5); --on-c5: var(--h5-on);
+  --c6: var(--h6); --on-c6: var(--h6-on);
+  --accent-fill: var(--h1); --accent-fill-hover: var(--h1-hover); --on-accent: var(--h1-on);
+  --panel-border: 1px solid var(--line);
+  --pivot-indicator: inset 0 -3px 0 var(--accent-fill);
+}
+
+/* ---------------- dark ---------------- */
+[data-mode="dark"] {
+  --scheme: dark;
+  --bg: #0D0B0A; --surface: #161311; --surface-2: #221D19;
+  --text: #F2EAE2; --muted: #958A80; --line: #2E2722;
+  --focus: var(--h2); --danger: #FF5545; --ok: var(--h4); --warn: var(--h2);
+  --input-bg: #0D0B0A; --input-border: #3A322C;
+  --toast-bg: #221D19; --toast-fg: #F2EAE2;
+  --tint: 14%;
+  --accent: var(--h1-ink-d);
+  --ink-c1: var(--h1-ink-d); --ink-c2: var(--h2-ink-d); --ink-c3: var(--h3-ink-d);
+  --ink-c4: var(--h4-ink-d); --ink-c5: var(--h5-ink-d); --ink-c6: var(--h6-ink-d);
+  /* 7th slot inverts: bone in dark, char in light */
+  --c7: #F2EAE2; --on-c7: #120A06; --ink-c7: #F2EAE2;
+}
+
+/* ---------------- light ---------------- */
+[data-mode="light"] {
+  --scheme: light;
+  --bg: #F5F0E8; --surface: #FFFCF7; --surface-2: #ECE5DA;
+  --text: #1A1411; --muted: #6B5F55; --line: #E0D6C9;
+  --focus: #1A1411; --danger: #B3261E; --ok: var(--h4-ink-l); --warn: var(--h2-ink-l);
+  --input-bg: #FFFFFF; --input-border: #CFC3B4;
+  --toast-bg: #1A1411; --toast-fg: #F5F0E8;
+  --tint: 13%;
+  --accent: var(--h1-ink-l);
+  --ink-c1: var(--h1-ink-l); --ink-c2: var(--h2-ink-l); --ink-c3: var(--h3-ink-l);
+  --ink-c4: var(--h4-ink-l); --ink-c5: var(--h5-ink-l); --ink-c6: var(--h6-ink-l);
+  --c7: #2A221D; --on-c7: #F2EAE2; --ink-c7: #2A221D;
+}
+/* the toast stays dark in light mode, so its links use the vivid fill */
+[data-mode="light"] .toast { --accent: var(--h1); }
+
+/* small Sora tunings */
+.tile-title, .tile-big { font-weight: 400; }
+.tile-huge { font-weight: 200; }
+.section-title { font-weight: 300; }
+.wordmark { font-weight: 400; }

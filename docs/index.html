@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>anna · design system</title>
+<!-- apply the saved / system mode before first paint (MODE_SCRIPT plus a ?mode=light|dark override for links) -->
+<script>(function(){try{var q=new URLSearchParams(location.search).get("mode");if(q==="light"||q==="dark")localStorage.setItem("ds-mode",q);var p=localStorage.getItem("ds-mode");var m=p==="light"||p==="dark"?p:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.mode=m}catch(e){}})();</script>
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="./main.tsx"></script>
+</body>
+</html>

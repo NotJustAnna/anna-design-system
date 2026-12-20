@@ -1,0 +1,32 @@
+@import "tailwindcss";
+@import "../src/styles/theme.css";
+@source "./";
+
+/* Stand-in illustrations for the docs, drawn from the palette (not part of the library). */
+.art-leaves {
+  background:
+    conic-gradient(from 45deg at 25% 30%, var(--ds-ember) 0 25%, transparent 0 100%),
+    conic-gradient(from 225deg at 70% 55%, var(--ds-amber) 0 25%, transparent 0 100%),
+    linear-gradient(135deg, var(--ds-chili) 0 30%, color-mix(in oklab, var(--ds-ember) 60%, #000) 30% 55%, var(--ds-lichen) 55% 75%, var(--ds-heather) 75%);
+}
+.art-landscape {
+  background:
+    linear-gradient(168deg, transparent 64%, color-mix(in oklab, var(--ds-lichen) 75%, #000) 64.3%),
+    linear-gradient(200deg, transparent 54%, color-mix(in oklab, var(--ds-verdigris) 70%, #000) 54.3%),
+    linear-gradient(var(--ds-amber), var(--ds-amber)) no-repeat 70% 28% / 20% 20%,
+    linear-gradient(to bottom, var(--ds-heather), var(--ds-ember));
+}
+.art-sun {
+  background:
+    repeating-linear-gradient(180deg, color-mix(in oklab, var(--ds-lichen) 80%, #000) 0 10px, var(--ds-lichen) 10px 20px) no-repeat 0 100% / 100% 42%,
+    linear-gradient(var(--ds-char), var(--ds-char)) no-repeat 30% 40% / 14% 22%,
+    linear-gradient(to bottom, var(--ds-ember), var(--ds-amber));
+}
+.art-bars {
+  background:
+    linear-gradient(to top, rgba(0,0,0,.35), transparent 40%),
+    linear-gradient(90deg, var(--ds-ember) 0 22%, var(--ds-amber) 22% 36%, var(--ds-chili) 36% 55%, var(--ds-heather) 55% 70%, var(--ds-verdigris) 70% 86%, var(--ds-lichen) 86%);
+}
+.art-diamond {
+  background: repeating-conic-gradient(from 45deg, var(--ds-heather) 0 25%, color-mix(in oklab, var(--ds-heather) 55%, #000) 0 50%) 0 0 / 26px 26px;
+}

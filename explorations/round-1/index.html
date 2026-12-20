@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" data-variant="harvest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>anna · design system · variations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300..800&family=JetBrains+Mono:wght@400;600&family=Sora:wght@200..700&family=Space+Grotesk:wght@300..700&display=swap">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="variants.css">
+</head>
+<body>
+
+<!-- Icon sprite: square caps and mitred joins, so nothing is rounded -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20 L20 4 M20 4 H9 L4 9 V20 H15 L20 15 Z"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><path d="M3 5 H21 V21 H3 Z M3 10 H21 M8 2 V7 M16 2 V7"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18 V4 L20 2 V16 M9 18 H4 V14 H9 M20 16 H15 V12 H20"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M2 5 H22 V19 H2 Z M2 5 L12 13 L22 5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 21 H21 M6 17 V11 M11 17 V6 M16 17 V13 M21 17 V8"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M9 2 H15 V5 L18 7 L21 5 L23 10 L20 12 L23 14 L21 19 L18 17 L15 19 V22 H9 V19 L6 17 L3 19 L1 14 L4 12 L1 10 L3 5 L6 7 L9 5 Z M9 9 H15 V15 H9 Z"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M3 7 H21 L19 22 H5 Z M8 7 V2 H16 V7"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 4 H9 L11 7 H22 V20 H2 Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M3 3 H15 V15 H3 Z M15 15 L21 21"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 18 V10 L8 4 H16 L19 10 V18 Z M3 18 H21 M10 21 H14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3 L20 12 L6 21 Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12 H21 M14 5 L21 12 L14 19"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4 L20 20 M20 4 L4 20"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M3 12 L9 18 L21 6"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 2 H15 L20 7 V22 H5 Z M15 2 V7 H20 M8 12 H17 M8 16 H17"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M3 17 H21 V12 H18 V8 H12 V5 H6 V10 H3 Z M8 20 L7 23 M13 20 L12 23"/></symbol>
+  </defs>
+</svg>
+
+<!-- Variation switcher (neutral chrome, not part of the design) -->
+<nav class="switcher" aria-label="Variations">
+  <span class="switcher-label">variation</span>
+  <div class="switcher-btns" id="switcher"></div>
+  <span class="switcher-hint">keys 1–5 · ← →</span>
+</nav>
+
+<div class="backdrop" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="wordmark" href="#">anna<span class="wordmark-dot"></span></a>
+  <nav class="topnav">
+    <a href="#" class="is-active">start</a>
+    <a href="#">work</a>
+    <a href="#">notes</a>
+    <a href="#">about</a>
+  </nav>
+  <div class="topbar-right">
+    <button class="btn-icon" aria-label="Search"><svg class="ic"><use href="#i-search"/></svg></button>
+    <button class="btn-icon" aria-label="Notifications"><svg class="ic"><use href="#i-bell"/></svg></button>
+    <span class="topbar-time" data-clock-short>--:--</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- Intro -->
+  <section class="intro">
+    <p class="eyebrow"><span id="v-num">01</span> / 05 · signature system draft</p>
+    <h1 class="display" id="v-name">Harvest</h1>
+    <p class="lede" id="v-desc"></p>
+    <div class="judge">
+      <p class="judge-title">What to react to</p>
+      <ul id="v-judge"></ul>
+    </div>
+  </section>
+
+  <!-- Start screen -->
+  <section class="block">
+    <h2 class="section-title">start</h2>
+    <div class="tiles">
+
+      <article class="tile c1 solid t-hero">
+        <div class="tile-body">
+          <p class="tile-kicker" data-day>sunday</p>
+          <p class="tile-huge" data-clock>09:41</p>
+          <p class="tile-sub"><span data-date>December 20</span> · 11° and windy</p>
+          <p class="tile-sub tile-dim">Good morning. Three things are waiting on you today.</p>
+        </div>
+        <span class="tile-label">today</span>
+      </article>
+
+      <article class="tile c3 t-cal">
+        <div class="tile-body">
+          <p class="tile-big" data-daynum>20</p>
+          <p class="tile-sub"><strong>Design crit</strong> · 14:00 <span class="tile-dim">· Studio 2</span></p>
+        </div>
+        <span class="tile-label"><svg class="ic ic-sm"><use href="#i-cal"/></svg> calendar</span>
+      </article>
+
+      <article class="tile c2 t-music">
+        <div class="tile-body tile-row">
+          <div class="cover" aria-hidden="true"></div>
+          <div>
+            <p class="tile-sub tile-dim">now playing</p>
+            <p class="tile-title">Copper Hours</p>
+            <p class="tile-sub">The Maple Arcade</p>
+            <div class="meter"><span></span></div>
+          </div>
+        </div>
+        <span class="tile-label"><svg class="ic ic-sm"><use href="#i-music"/></svg> music</span>
+      </article>
+
+      <article class="tile c5 t-mail">
+        <div class="tile-body tile-center">
+          <svg class="ic ic-lg"><use href="#i-mail"/></svg>
+          <span class="count">7</span>
+        </div>
+        <span class="tile-label">mail</span>
+      </article>
+
+      <article class="tile c6 t-photo">
+        <div class="mosaic" aria-hidden="true"></div>
+        <span class="tile-label tile-label-on-art">photos · kyoto, nov</span>
+      </article>
+
+      <article class="tile c4 t-stat">
+        <div class="tile-body">
+          <p class="tile-sub tile-dim">portfolio visits</p>
+          <p class="tile-big">1,284 <span class="delta">+12%</span></p>
+          <svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none"><polyline points="0,22 12,18 24,20 36,12 48,15 60,8 72,11 84,5 100,3"/></svg>
+        </div>
+        <span class="tile-label"><svg class="ic ic-sm"><use href="#i-chart"/></svg> analytics</span>
+      </article>
+
+      <article class="tile c7 t-peek">
+        <div class="peek" data-peek>
+          <div class="peek-track">
+            <div class="peek-item"><p class="tile-sub tile-dim">mood board</p><p class="tile-title">Rust, ochre &amp; one loud teal</p></div>
+            <div class="peek-item"><p class="tile-sub tile-dim">reminder</p><p class="tile-title">Send invoice to the studio</p></div>
+            <div class="peek-item"><p class="tile-sub tile-dim">quote</p><p class="tile-title">“Every leaf speaks bliss to me.”</p></div>
+          </div>
+        </div>
+        <span class="tile-label"><svg class="ic ic-sm"><use href="#i-leaf"/></svg> live tile</span>
+      </article>
+
+      <article class="tile c1 t-small t-settings">
+        <div class="tile-body tile-center"><svg class="ic"><use href="#i-gear"/></svg></div>
+        <span class="tile-label">settings</span>
+      </article>
+      <article class="tile c6 t-small t-store">
+        <div class="tile-body tile-center"><svg class="ic"><use href="#i-bag"/></svg></div>
+        <span class="tile-label">store</span>
+      </article>
+      <article class="tile c3 t-small t-files">
+        <div class="tile-body tile-center"><svg class="ic"><use href="#i-folder"/></svg></div>
+        <span class="tile-label">files</span>
+      </article>
+      <article class="tile c5 t-notes">
+        <div class="tile-body tile-row"><svg class="ic"><use href="#i-note"/></svg><span class="tile-title">12 notes</span></div>
+        <span class="tile-label">notes</span>
+      </article>
+
+      <article class="tile c2 t-wide">
+        <div class="tile-body">
+          <p class="tile-sub tile-dim">active projects</p>
+          <ul class="tile-list">
+            <li><span>Brand refresh</span><span>72%</span></li>
+            <li><span>Portfolio v4</span><span>40%</span></li>
+            <li><span>Type specimen zine</span><span>15%</span></li>
+          </ul>
+        </div>
+        <span class="tile-label"><svg class="ic ic-sm"><use href="#i-folder"/></svg> projects</span>
+      </article>
+
+      <article class="tile c6 t-tall">
+        <div class="tile-body">
+          <ul class="tile-checks">
+            <li class="done">Pick accent</li>
+            <li>Name tokens</li>
+            <li>Grid rules</li>
+          </ul>
+        </div>
+        <span class="tile-label"><svg class="ic ic-sm"><use href="#i-check"/></svg> to do</span>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Palette -->
+  <section class="block">
+    <h2 class="section-title">color</h2>
+    <div class="swatches" id="swatches"></div>
+    <div class="swatches swatches-base" id="swatches-base"></div>
+  </section>
+
+  <!-- Type -->
+  <section class="block">
+    <h2 class="section-title">type</h2>
+    <div class="type-specimen">
+      <div class="type-row"><span class="type-meta" data-font="display">display</span><p class="t-display">Leaves fall in order</p></div>
+      <div class="type-row"><span class="type-meta">heading 1</span><p class="t-h1">The grid is the season</p></div>
+      <div class="type-row"><span class="type-meta">heading 2</span><p class="t-h2">Flat color, sharp edges, warm light</p></div>
+      <div class="type-row"><span class="type-meta" data-font="body">body</span><p class="t-body">Typography carries the hierarchy, so the chrome can disappear. Content is the interface: big confident headings, generous air, and color that means something rather than decorating everything.</p></div>
+      <div class="type-row"><span class="type-meta">caption</span><p class="t-caption">Caption · 13px · used for metadata, timestamps and tile labels</p></div>
+      <div class="type-row"><span class="type-meta" data-font="mono">mono</span><p class="t-mono">--color-accent: var(--pumpkin-600);</p></div>
+    </div>
+  </section>
+
+  <!-- Components -->
+  <section class="block">
+    <h2 class="section-title">components</h2>
+
+    <div class="comp-grid">
+
+      <div class="panel panel-wide">
+        <p class="panel-label">pivot</p>
+        <div class="pivot" role="tablist" data-pivot>
+          <button role="tab" class="pivot-tab is-active" data-panel="0">overview</button>
+          <button role="tab" class="pivot-tab" data-panel="1">activity</button>
+          <button role="tab" class="pivot-tab" data-panel="2">files</button>
+          <button role="tab" class="pivot-tab" data-panel="3">settings</button>
+        </div>
+        <div class="pivot-panels">
+          <p class="pivot-panel is-active">The pivot is the Metro signature: oversized lowercase headers where position <em>is</em> the navigation. Click the headers.</p>
+          <p class="pivot-panel">12 changes this week · 3 comments waiting on you · last edit 2 hours ago.</p>
+          <p class="pivot-panel">brand-tokens.json · type-scale.css · tile-grid.fig · palette-autumn.ase</p>
+          <p class="pivot-panel">Theme, density, motion and accent preferences would live here.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p class="panel-label">buttons</p>
+        <div class="stack-row">
+          <button class="btn btn-primary">Publish</button>
+          <button class="btn btn-secondary">Save draft</button>
+          <button class="btn btn-ghost">Cancel</button>
+        </div>
+        <div class="stack-row">
+          <button class="btn btn-primary btn-with-icon">Continue <svg class="ic ic-sm"><use href="#i-arrow"/></svg></button>
+          <button class="btn btn-primary" disabled>Disabled</button>
+          <button class="btn-icon btn-icon-boxed" aria-label="Play"><svg class="ic ic-sm"><use href="#i-play"/></svg></button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p class="panel-label">inputs</p>
+        <label class="field">
+          <span class="field-label">Project name</span>
+          <input class="input" type="text" value="Autumn identity">
+        </label>
+        <label class="field">
+          <span class="field-label">Search</span>
+          <span class="input-wrap"><input class="input" type="search" placeholder="Search tokens, components…"><svg class="ic ic-sm"><use href="#i-search"/></svg></span>
+        </label>
+        <label class="field">
+          <span class="field-label">Email</span>
+          <input class="input is-invalid" type="email" value="anna@">
+          <span class="field-help is-error">That address looks incomplete.</span>
+        </label>
+      </div>
+
+      <div class="panel">
+        <p class="panel-label">selection</p>
+        <label class="toggle"><input type="checkbox" checked><span class="toggle-track"><span class="toggle-thumb"></span></span><span>Live tiles</span></label>
+        <label class="toggle"><input type="checkbox"><span class="toggle-track"><span class="toggle-thumb"></span></span><span>Reduce motion</span></label>
+        <div class="stack-col">
+          <label class="check"><input type="checkbox" checked> Show weekends</label>
+          <label class="check"><input type="checkbox"> Compact density</label>
+        </div>
+        <div class="stack-col">
+          <label class="check"><input type="radio" name="r" checked> Dark</label>
+          <label class="check"><input type="radio" name="r"> Light</label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p class="panel-label">range &amp; progress</p>
+        <label class="field">
+          <span class="field-label">Tile gap <output id="gap-out">8</output>px</span>
+          <input class="range" type="range" min="0" max="24" value="8" id="gap-range">
+        </label>
+        <div class="field">
+          <span class="field-label">Uploading · 64%</span>
+          <div class="progress"><span style="width:64%"></span></div>
+        </div>
+        <div class="field">
+          <span class="field-label">Loading</span>
+          <div class="dots" aria-label="Loading"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p class="panel-label">tags &amp; badges</p>
+        <div class="stack-row">
+          <span class="tag tag-c1">branding</span>
+          <span class="tag tag-c3">print</span>
+          <span class="tag tag-c4">web</span>
+          <span class="tag tag-c6">motion</span>
+          <span class="tag tag-outline">archived</span>
+        </div>
+        <div class="stack-row">
+          <span class="badge">3</span>
+          <span class="badge badge-quiet">new</span>
+          <span class="status"><i class="status-dot ok"></i>Live</span>
+          <span class="status"><i class="status-dot warn"></i>Review</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p class="panel-label">notification</p>
+        <div class="toast">
+          <svg class="ic ic-sm toast-ic"><use href="#i-leaf"/></svg>
+          <div>
+            <p class="toast-title">Palette exported</p>
+            <p class="toast-text">autumn-v1.ase saved to Files.</p>
+            <div class="stack-row"><button class="btn btn-ghost btn-sm">Open</button><button class="btn btn-ghost btn-sm">Undo</button></div>
+          </div>
+          <button class="btn-icon toast-close" aria-label="Dismiss"><svg class="ic ic-sm"><use href="#i-x"/></svg></button>
+        </div>
+      </div>
+
+      <div class="panel panel-wide">
+        <p class="panel-label">list</p>
+        <ul class="list">
+          <li class="list-item"><span class="list-swatch c1"></span><div><p class="list-title">Brand refresh</p><p class="list-meta">Updated 2h ago · 14 files</p></div><span class="tag tag-c1">branding</span><svg class="ic ic-sm list-go"><use href="#i-arrow"/></svg></li>
+          <li class="list-item"><span class="list-swatch c3"></span><div><p class="list-title">Type specimen zine</p><p class="list-meta">Updated yesterday · 6 files</p></div><span class="tag tag-c3">print</span><svg class="ic ic-sm list-go"><use href="#i-arrow"/></svg></li>
+          <li class="list-item"><span class="list-swatch c6"></span><div><p class="list-title">Portfolio v4</p><p class="list-meta">Updated Dec 12 · 31 files</p></div><span class="tag tag-c6">motion</span><svg class="ic ic-sm list-go"><use href="#i-arrow"/></svg></li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Draft <span id="v-num-2">01</span> of 05. Tell me what you love, what to drop and what to mix, e.g. “Harvest tiles + Paper type, Ember's accent.”</p>
+  </footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

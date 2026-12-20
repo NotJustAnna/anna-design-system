@@ -1,0 +1,263 @@
+/* ==========================================================================
+   anna · five variations
+   Each block sets the full token set, plus a few structural overrides
+   where a variant changes more than color.
+   ========================================================================== */
+
+/* -------------------------------------------------------------------------
+   01 · HARVEST: classic Metro, dark and flat, made warm
+   ------------------------------------------------------------------------- */
+[data-variant="harvest"] {
+  --scheme: dark;
+  --bg: #16120F; --surface: #211B16; --surface-2: #2D251F;
+  --text: #F3EBE3; --muted: #A3968A; --line: #3A3029;
+  --accent: #E0621F; --accent-fill: #BF4A16; --accent-fill-hover: #D2561B; --on-accent: #FFFFFF;
+  --focus: #F3EBE3; --danger: #F0604A; --ok: #8FB33A; --warn: #E3A82B;
+  --input-bg: #0F0C0A; --input-border: #4A3E35; --toast-bg: #2D251F; --toast-fg: #F3EBE3;
+
+  --c1: #BF4A16; --on-c1: #FFFFFF;   /* pumpkin */
+  --c2: #9E1B21; --on-c2: #FFFFFF;   /* crimson */
+  --c3: #E3A82B; --on-c3: #1D140C;   /* mustard */
+  --c4: #5F7021; --on-c4: #FFFFFF;   /* olive   */
+  --c5: #6B2D5C; --on-c5: #FFFFFF;   /* plum    */
+  --c6: #1E5E59; --on-c6: #FFFFFF;   /* pine    */
+  --c7: #8A4A24; --on-c7: #FFFFFF;   /* rust    */
+
+  --font-display: "Segoe UI Variable Display", "Segoe UI", "Inter", system-ui, sans-serif;
+  --font-body: "Segoe UI Variable Text", "Segoe UI", "Inter", system-ui, sans-serif;
+  --font-label: var(--font-body);
+  --font-button: var(--font-body);
+  --font-mono: "Cascadia Code", "JetBrains Mono", ui-monospace, monospace;
+  --display-weight: 300; --heading-weight: 300; --display-tracking: -0.02em;
+  --display-case: lowercase; --heading-case: lowercase;
+  --label-case: lowercase; --label-tracking: 0;
+  --button-case: none; --button-tracking: 0;
+
+  --page-pad: 40px; --section-gap: 72px;
+  --tile-row: 70px; --tile-gap: 6px; --tile-pad: 14px;
+  --panel-border: 0;
+  --icon-stroke: 1.5;
+}
+
+/* -------------------------------------------------------------------------
+   02 · PAPER: light, editorial, serif-led autumn magazine
+   ------------------------------------------------------------------------- */
+[data-variant="paper"] {
+  --scheme: light;
+  --bg: #F4ECDF; --surface: #FBF6EE; --surface-2: #EADFCC;
+  --text: #2B1E16; --muted: #75614F; --line: #DCCDB8;
+  --accent: #B4381C; --accent-fill: #B4381C; --accent-fill-hover: #962C14; --on-accent: #FFFFFF;
+  --focus: #2B1E16; --danger: #A8261B; --ok: #4E6B23; --warn: #C47F12;
+  --input-bg: #FFFDF9; --input-border: #CDBBA2; --toast-bg: #2B1E16; --toast-fg: #F4ECDF;
+
+  --c1: #B4381C; --on-c1: #FFFFFF;   /* brick     */
+  --c2: #E9A13B; --on-c2: #2B1E16;   /* saffron   */
+  --c3: #56652A; --on-c3: #FFFFFF;   /* moss      */
+  --c4: #5A2747; --on-c4: #FFFFFF;   /* mulberry  */
+  --c5: #1F5559; --on-c5: #FFFFFF;   /* deep teal */
+  --c6: #DE6A2C; --on-c6: #2B1E16;   /* persimmon */
+  --c7: #5C3A24; --on-c7: #FFFFFF;   /* walnut    */
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-label: "Fraunces", Georgia, serif;
+  --font-button: var(--font-body);
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --display-weight: 600; --heading-weight: 500; --display-tracking: -0.025em;
+  --display-fvs: "SOFT" 0, "WONK" 1; /* optical size follows font size */
+  --display-case: none; --heading-case: none;
+  --label-case: none; --label-tracking: 0; --label-style: italic;
+  --button-case: none; --button-tracking: 0;
+  --pivot-weight: 500;
+
+  --page-pad: 48px; --section-gap: 88px;
+  --tile-row: 72px; --tile-gap: 10px; --tile-pad: 18px;
+  --panel-border: 1px solid var(--line);
+  --icon-stroke: 1.5;
+}
+[data-variant="paper"] .tile-label { font-size: 15px; }
+[data-variant="paper"] .tile-big { font-weight: 400; }
+[data-variant="paper"] .tile-huge { font-weight: 300; font-style: italic; }
+[data-variant="paper"] .display { font-weight: 400; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 1; }
+[data-variant="paper"] :is(.tile-title, .swatch-name, .t-h2, .tile-big) { letter-spacing: -0.01em; }
+[data-variant="paper"] .display::first-letter { color: var(--accent); }
+[data-variant="paper"] .section-title { font-style: italic; font-weight: 400; border-top: 2px solid var(--text); padding-top: 14px; }
+[data-variant="paper"] .pivot-tab { font-size: 34px; }
+[data-variant="paper"] .pivot-tab.is-active { font-style: italic; }
+
+/* -------------------------------------------------------------------------
+   03 · EMBER: near-black, hairline grid, hot autumn neons, mono details
+   ------------------------------------------------------------------------- */
+[data-variant="ember"] {
+  --scheme: dark;
+  --bg: #0D0B0A; --surface: #151210; --surface-2: #211C18;
+  --text: #F2EAE2; --muted: #8E8379; --line: #2E2722;
+  --accent: #FF5A1F; --accent-fill: #FF5A1F; --accent-fill-hover: #FF7A45; --on-accent: #120A06;
+  --focus: #FFB000; --danger: #FF5545; --ok: #A9C23B; --warn: #FFB000;
+  --input-bg: #0D0B0A; --input-border: #3A322C; --toast-bg: #151210; --toast-fg: #F2EAE2;
+
+  --c1: #FF5A1F; --on-c1: #120A06;   /* ember     */
+  --c2: #FFB000; --on-c2: #120A06;   /* amber     */
+  --c3: #EE4A35; --on-c3: #120A06;   /* chili     */
+  --c4: #A9C23B; --on-c4: #120A06;   /* lichen    */
+  --c5: #DA5A99; --on-c5: #120A06;   /* heather   */
+  --c6: #3DB5A3; --on-c6: #120A06;   /* verdigris */
+  --c7: #F2EAE2; --on-c7: #120A06;   /* bone      */
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Space Grotesk", system-ui, sans-serif;
+  --font-label: "JetBrains Mono", ui-monospace, monospace;
+  --font-button: "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --display-weight: 500; --heading-weight: 500; --display-tracking: -0.035em;
+  --display-case: none; --heading-case: none;
+  --label-case: uppercase; --label-tracking: 0.08em;
+  --button-case: uppercase; --button-tracking: 0.06em;
+  --pivot-indicator: inset 0 -3px 0 var(--accent);
+
+  --page-pad: 32px; --section-gap: 64px;
+  --tile-row: 68px; --tile-gap: 1px; --tile-pad: 16px;
+  --panel-border: 0;
+  --icon-stroke: 1.5;
+  --tile-hover-transform: none; --tile-hover-filter: none;
+}
+/* hairline grid: the gap shows the container's line color */
+[data-variant="ember"] .tiles,
+[data-variant="ember"] .comp-grid,
+[data-variant="ember"] .swatches { background: var(--line); border: 1px solid var(--line); }
+/* tiles are dark by default; color lives in a top bar, icon and numbers */
+[data-variant="ember"] .tile:not(.solid) { background: var(--surface); color: var(--text); box-shadow: inset 0 3px 0 var(--tile-bg); }
+[data-variant="ember"] .tile:not(.solid) .ic,
+[data-variant="ember"] .tile:not(.solid) .tile-big,
+[data-variant="ember"] .tile:not(.solid) .count,
+[data-variant="ember"] .tile:not(.solid) .spark { color: var(--tile-bg); }
+[data-variant="ember"] .tile:not(.solid):hover { background: var(--tile-bg); color: var(--tile-fg); }
+[data-variant="ember"] .tile:not(.solid):hover :is(.ic, .tile-big, .count, .spark) { color: var(--tile-fg); }
+[data-variant="ember"] .tile-label,
+[data-variant="ember"] .tile-kicker { font-size: 11px; }
+[data-variant="ember"] .tile-checks li::before { border-color: var(--tile-bg); }
+[data-variant="ember"] .tile-checks li.done::before { background: var(--tile-bg); }
+[data-variant="ember"] .tile:not(.solid) .meter span { background: var(--tile-bg); }
+[data-variant="ember"] .section-title::before { content: "// "; color: var(--accent); font-family: var(--font-mono); font-size: .6em; vertical-align: .25em; }
+[data-variant="ember"] .display { font-weight: 600; }
+[data-variant="ember"] .wordmark-dot { animation: blink 1.2s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+[data-variant="ember"] .swatches-base { background: none; border: 0; }
+[data-variant="ember"] .panel-wide { grid-column: span 2; }
+[data-variant="ember"] .pivot-tab { opacity: .45; }
+
+/* -------------------------------------------------------------------------
+   04 · ORCHARD: muted, earthy, spacious, chunky contemporary grotesk
+   ------------------------------------------------------------------------- */
+[data-variant="orchard"] {
+  --scheme: light;
+  --bg: #E7E1D8; --surface: #F2EDE6; --surface-2: #DDD5CA;
+  --text: #26201B; --muted: #6E6359; --line: #CFC5B8;
+  --accent: #A4482C; --accent-fill: #A4482C; --accent-fill-hover: #8B3B22; --on-accent: #FFFFFF;
+  --focus: #26201B; --danger: #A23423; --ok: #5D7A3E; --warn: #B57E22;
+  --input-bg: #F7F3EE; --input-border: #C9BEAF; --toast-bg: #F2EDE6; --toast-fg: #26201B;
+
+  --c1: #C46A4B; --on-c1: #221B16;   /* clay        */
+  --c2: #8E9C6E; --on-c2: #221B16;   /* sage        */
+  --c3: #CF9A43; --on-c3: #221B16;   /* ochre       */
+  --c4: #CC8C88; --on-c4: #221B16;   /* dusty rose  */
+  --c5: #6F5870; --on-c5: #FFFFFF;   /* heather     */
+  --c6: #6F9693; --on-c6: #221B16;   /* fog teal    */
+  --c7: #6A4935; --on-c7: #FFFFFF;   /* bark        */
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-label: var(--font-body);
+  --font-button: var(--font-body);
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --display-weight: 750; --heading-weight: 700; --display-tracking: -0.04em;
+  --display-fvs: "opsz" 96;
+  --display-case: none; --heading-case: lowercase;
+  --label-case: none; --label-tracking: 0;
+  --button-case: none; --button-tracking: 0;
+  --pivot-weight: 700;
+
+  --page-pad: 56px; --section-gap: 104px;
+  --tile-row: 76px; --tile-gap: 14px; --tile-pad: 22px;
+  --panel-border: 0;
+  --icon-stroke: 2;
+  --tile-hover-transform: translateY(-3px); --tile-hover-filter: none;
+}
+[data-variant="orchard"] .tile:hover { box-shadow: 6px 6px 0 var(--text); }
+[data-variant="orchard"] .tile-label { font-weight: 600; }
+[data-variant="orchard"] .display { font-size: clamp(64px, 11vw, 148px); line-height: .88; }
+[data-variant="orchard"] .btn { border-width: 2px; }
+[data-variant="orchard"] .btn-primary:hover { box-shadow: 4px 4px 0 var(--text); transform: translate(-2px, -2px); }
+[data-variant="orchard"] .judge { background: var(--c3); color: var(--on-c3); border: 0; padding: 22px; }
+[data-variant="orchard"] .judge-title { color: inherit; opacity: .75; }
+[data-variant="orchard"] .judge li::before { background: var(--on-c3); }
+
+/* -------------------------------------------------------------------------
+   05 · DUSK: the acrylic test. Translucent tiles over a warm dusk field.
+   Still flat edges, still no radius: does glass belong in the system?
+   ------------------------------------------------------------------------- */
+[data-variant="dusk"] {
+  --scheme: dark;
+  --bg: #1A0F1C; --surface: rgba(255, 236, 222, .07); --surface-2: rgba(255, 236, 222, .13);
+  --text: #FBF1E8; --muted: rgba(251, 241, 232, .66); --line: rgba(255, 236, 222, .14);
+  --accent: #F0913A; --accent-fill: #F0913A; --accent-fill-hover: #F6A85C; --on-accent: #1B0E08;
+  --focus: #FBF1E8; --danger: #FF7A66; --ok: #B9D46A; --warn: #F2C14E;
+  --input-bg: rgba(0, 0, 0, .25); --input-border: rgba(255, 236, 222, .2); --input-bg-focus: rgba(0,0,0,.4);
+  --toast-bg: rgba(40, 20, 30, .55); --toast-fg: #FBF1E8;
+
+  --c1: #E2702B; --on-c1: #FFF8F0;
+  --c2: #B3263A; --on-c2: #FFF8F0;
+  --c3: #E8B04A; --on-c3: #FFF8F0;
+  --c4: #7E8F2E; --on-c4: #FFF8F0;
+  --c5: #7A3A78; --on-c5: #FFF8F0;
+  --c6: #2C6E6A; --on-c6: #FFF8F0;
+  --c7: #A14E2A; --on-c7: #FFF8F0;
+
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-body: "Sora", system-ui, sans-serif;
+  --font-label: var(--font-body);
+  --font-button: var(--font-body);
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --display-weight: 250; --heading-weight: 400; --display-tracking: -0.03em;
+  --display-case: lowercase; --heading-case: lowercase;
+  --label-case: lowercase; --label-tracking: 0.01em;
+  --button-case: none; --button-tracking: 0;
+
+  --page-pad: 40px; --section-gap: 80px;
+  --tile-row: 70px; --tile-gap: 8px; --tile-pad: 16px;
+  --panel-border: 1px solid var(--line);
+  --icon-stroke: 1.5;
+  --tile-hover-filter: brightness(1.15);
+}
+[data-variant="dusk"] .backdrop {
+  display: block; position: fixed; inset: 0; z-index: -1;
+  background:
+    radial-gradient(60vw 50vh at 12% 18%, #8A3416 0%, transparent 60%),
+    radial-gradient(50vw 60vh at 88% 30%, #5B1F5E 0%, transparent 62%),
+    radial-gradient(55vw 50vh at 60% 95%, #B8641C 0%, transparent 60%),
+    radial-gradient(40vw 40vh at 30% 70%, #2D4F3C 0%, transparent 60%),
+    #1A0F1C;
+  animation: dusk-shift 30s ease-in-out infinite alternate;
+}
+[data-variant="dusk"] .backdrop::after {
+  content: ""; position: absolute; inset: 0; opacity: .14; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes dusk-shift { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(-18deg) saturate(1.15); } }
+[data-variant="dusk"] body { background: transparent; }
+[data-variant="dusk"] .tile:not(.t-photo),
+[data-variant="dusk"] .panel,
+[data-variant="dusk"] .toast,
+[data-variant="dusk"] .swatch {
+  background: color-mix(in oklab, var(--tile-bg, #ffffff) 42%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  backdrop-filter: blur(24px) saturate(1.5);
+  border: 1px solid rgba(255, 240, 230, .16);
+  box-shadow: inset 0 1px 0 rgba(255, 245, 235, .22);
+}
+[data-variant="dusk"] .panel { background: rgba(255, 236, 222, .06); }
+[data-variant="dusk"] .toast { background: var(--toast-bg); border-left: 4px solid var(--accent); }
+[data-variant="dusk"] .swatch { background: color-mix(in oklab, var(--sw) 70%, transparent); }
+[data-variant="dusk"] .swatches-base .swatch { background: var(--sw); }
+[data-variant="dusk"] .display { font-weight: 200; }
+@media (prefers-reduced-motion: reduce) { [data-variant="dusk"] .backdrop { animation: none; } }
