@@ -5,8 +5,8 @@ A signature system: **autumn colors × Windows Metro × 2026**. React + Tailwind
 ## See it
 
 ```bash
-npm install
-npm run dev        # docs at http://localhost:5173 (add ?mode=light or ?mode=dark)
+pnpm install
+pnpm dev           # docs at http://localhost:5173 (add ?mode=light or ?mode=dark)
 ```
 
 ## Use it in an app
@@ -60,4 +60,4 @@ Any element with `data-mode="light|dark"` switches its subtree. The scopes nest.
 
 ## Scripts
 
-`npm run dev` (docs) · `npm run build` (library → `dist/`) · `npm run build:docs` · `npm run typecheck`
+`pnpm dev` (docs) · `pnpm build` (library → `dist/`) · `pnpm build:docs` · `pnpm typecheck`

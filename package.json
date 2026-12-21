@@ -1,8 +1,12 @@
 {
   "name": "@anna/design-system",
   "version": "0.1.0",
-  "private": true,
-  "description": "Anna's signature design system: autumn colors × Windows Metro × 2026. React + Tailwind v4.",
+  "description": "Anna's signature design system: autumn colors \u00d7 Windows Metro \u00d7 2026. React + Tailwind v4.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NotJustAnna/anna-design-system.git"
+  },
+  "homepage": "https://github.com/NotJustAnna/anna-design-system#readme",
   "type": "module",
   "exports": {
     ".": {
@@ -12,14 +16,20 @@
     "./theme.css": "./src/styles/theme.css",
     "./tokens.css": "./src/styles/tokens.css"
   },
-  "files": ["dist", "src"],
-  "sideEffects": ["**/*.css"],
+  "files": [
+    "dist",
+    "src"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsup",
     "build:docs": "vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm run typecheck && pnpm run build"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -42,5 +52,8 @@
     "tsup": "^9.0.0",
     "typescript": "~5.9.3",
     "vite": "^8.4.4"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
