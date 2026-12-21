@@ -155,10 +155,10 @@ export function Foundations() {
         <Code>{`
 /* app.css */
 @import "tailwindcss";
-@import "@anna/design-system/theme.css";
+@import "@notjustanna/design-system/theme.css";
 
 /* main.tsx */
-import { ModeProvider, Tile } from "@anna/design-system";
+import { ModeProvider, Tile } from "@notjustanna/design-system";
 
 <ModeProvider>
   <Tile hue="ember" cols={3} rows={2} label="Calendar" interactive>…</Tile>

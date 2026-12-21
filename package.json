@@ -1,7 +1,8 @@
 {
-  "name": "@anna/design-system",
+  "name": "@notjustanna/design-system",
   "version": "0.1.0",
-  "description": "Anna's signature design system: autumn colors \u00d7 Windows Metro \u00d7 2026. React + Tailwind v4.",
+  "description": "Anna's signature design system: autumn colors × Windows Metro × 2026. React + Tailwind v4.",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/NotJustAnna/anna-design-system.git"

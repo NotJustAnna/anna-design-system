@@ -2,7 +2,7 @@
    anna · Tailwind v4 theme
    Usage in your app's main CSS:
      @import "tailwindcss";
-     @import "@anna/design-system/theme.css";
+     @import "@notjustanna/design-system/theme.css";
    ========================================================================== */
 
 @import "@fontsource-variable/sora";

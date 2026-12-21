@@ -14,11 +14,11 @@ pnpm dev           # docs at http://localhost:5173 (add ?mode=light or ?mode=dar
 ```css
 /* app.css */
 @import "tailwindcss";
-@import "@anna/design-system/theme.css";
+@import "@notjustanna/design-system/theme.css";
 ```
 
 ```tsx
-import { ModeProvider, TileGrid, Tile, MediaTile, Icon } from "@anna/design-system";
+import { ModeProvider, TileGrid, Tile, MediaTile, Icon } from "@notjustanna/design-system";
 
 <ModeProvider>
   <TileGrid>
